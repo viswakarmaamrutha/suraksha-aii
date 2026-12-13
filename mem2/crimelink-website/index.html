@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>CrimeLink | Bengaluru Crime Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.2c0 5.1-3.4 8.5-8 10.3-4.6-1.8-8-5.2-8-10.3V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span>Crime<span class="brand-light">Link</span><small>INTELLIGENCE PLATFORM</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="side-nav"><a class="nav-link active" href="#overview"><span>▦</span> Overview</a><a class="nav-link" href="#crime-map"><span>⌖</span> Crime map <em class="live-dot"></em></a><a class="nav-link" href="#analytics"><span>▥</span> Analytics</a><a class="nav-link" href="#predictions"><span>⌁</span> Risk predictions</a></nav>
+    <div class="nav-caption mt-4">MANAGEMENT</div>
+    <nav class="side-nav"><a class="nav-link" href="#area-stats"><span>▤</span> Area statistics</a><a class="nav-link" href="#api-status"><span>⌘</span> API connection</a></nav>
+    <div class="sidebar-bottom"><div class="secure-card"><div class="secure-icon">◈</div><strong>Secure workspace</strong><p>Role-based access and protected investigation data.</p><span><i></i> Demo environment</span></div><div class="profile"><div class="avatar">AD</div><div><strong>Admin User</strong><small>Administrator</small></div><span class="profile-more">•••</span></div></div>
+  </aside>
+  <main class="main-content" id="overview">
+    <header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><span class="system-status"><i></i> All systems operational</span><button class="icon-button" title="Notifications">♧<b></b></button><div class="top-avatar">AD</div></div></header>
+    <div class="page-wrap">
+      <section class="welcome-row"><div><div class="eyebrow">SUNDAY, 06 DECEMBER 2026 <span class="eyebrow-line"></span> BENGALURU, INDIA</div><h1>Crime overview <span class="heading-spark">✳</span></h1><p class="subheading">A clearer picture of city safety, patterns and emerging risk.</p></div><div class="welcome-actions"><span class="demo-label"><i></i> ILLUSTRATIVE DEMO DATA</span><button class="btn-export" id="exportBtn">↓ <span>Export report</span></button></div></section>
+      <div class="notice"><span>ⓘ</span><div><strong>Demonstration dashboard.</strong> All crime counts, risk scores, trends and map zones are sample values for UI demonstration only—not verified Bengaluru Police data.</div><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+      <section class="metrics-grid" aria-label="Key statistics">
+        <article class="metric-card"><div class="metric-top"><span>Total reported incidents</span><span class="metric-icon blue">▤</span></div><div class="metric-value" id="totalIncidents">2,486</div><div class="metric-foot"><span class="trend-up">↗ 8.2%</span><span>vs. previous period</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>High-risk areas</span><span class="metric-icon red">⌖</span></div><div class="metric-value" id="highRiskCount">4</div><div class="metric-foot"><span class="trend-down">↘ 1 area</span><span>vs. previous period</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Cases under review</span><span class="metric-icon amber">◷</span></div><div class="metric-value">184</div><div class="metric-foot"><span class="neutral-trend">— 2.4%</span><span>vs. previous period</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Predicted city risk</span><span class="metric-icon green">⌁</span></div><div class="metric-value">Moderate</div><div class="metric-foot"><span class="risk-pill">Score 58 / 100</span><span>illustrative model</span></div></article>
+      </section>
+      <section class="content-section map-section" id="crime-map">
+        <div class="section-heading"><div><div class="section-kicker">GEOSPATIAL INTELLIGENCE</div><h2>Bengaluru crime map</h2><p>Explore illustrative risk zones and incident clusters across the city.</p></div><div class="map-controls"><select id="crimeFilter" aria-label="Filter crime type"><option value="all">All crime types</option><option value="Theft">Theft</option><option value="Vehicle theft">Vehicle theft</option><option value="Assault">Assault</option><option value="Burglary">Burglary</option></select><button class="btn-outline" id="resetMap">↺ Reset map</button></div></div>
+        <div class="map-card"><div class="map-toolbar"><div class="map-location"><span class="location-pin">⌖</span><div><strong>Bengaluru Urban</strong><small>Karnataka, India · illustrative zones</small></div></div><div class="map-legend"><span><i class="legend-dot green-dot"></i> Low</span><span><i class="legend-dot yellow-dot"></i> Moderate</span><span><i class="legend-dot red-dot"></i> High</span></div></div><div id="crimeMap" role="application" aria-label="Interactive map of Bengaluru with illustrative crime risk zones"></div><div class="map-footer"><span><i class="pulse-dot"></i> Map layers active</span><span>Map tiles © OpenStreetMap contributors</span></div></div>
+      </section>
+      <section class="content-section" id="analytics"><div class="section-heading"><div><div class="section-kicker">PATTERN RECOGNITION</div><h2>Crime analytics</h2><p>Understand how reported incidents change over time.</p></div><select id="trendPeriod" class="period-select" aria-label="Trend period"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select></div>
+        <div class="analytics-grid"><article class="panel trend-panel"><div class="panel-heading"><div><h3>Incident trend</h3><p>Monthly reported incidents · sample data</p></div><span class="chart-tag">MONTHLY</span></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></article><article class="panel distribution-panel"><div class="panel-heading"><div><h3>Crime category mix</h3><p>Share of illustrative incidents</p></div><button class="more-button" aria-label="More options">•••</button></div><div class="donut-wrap"><canvas id="categoryChart"></canvas><div class="donut-center"><strong>2,486</strong><small>Incidents</small></div></div><div class="category-legend" id="categoryLegend"></div></article></div>
+      </section>
+      <section class="content-section" id="area-stats"><div class="section-heading"><div><div class="section-kicker">LOCALITY BREAKDOWN</div><h2>Area-wise statistics</h2><p>Compare illustrative incident counts and risk levels by locality.</p></div><div class="table-search"><span>⌕</span><input id="areaSearch" placeholder="Search an area..." aria-label="Search areas"></div></div>
+        <div class="panel table-panel"><div class="table-responsive"><table class="table area-table"><thead><tr><th>AREA / LOCALITY</th><th>INCIDENTS</th><th>CHANGE</th><th>RISK LEVEL</th><th>RISK SCORE</th></tr></thead><tbody id="areaTableBody"></tbody></table></div><div class="table-bottom"><span id="tableCount">Showing 6 areas</span><span>Sample data · not official records</span></div></div>
+      </section>
+      <section class="content-section" id="predictions"><div class="section-heading"><div><div class="section-kicker">FORWARD-LOOKING INSIGHTS</div><h2>Predicted crime-risk levels</h2><p>Illustrative risk outlook for the next 7 days. Not an operational forecast.</p></div><span class="model-chip">✧ DEMO MODEL · v1.0</span></div>
+        <div class="prediction-grid" id="predictionGrid"></div>
+      </section>
+      <section class="content-section api-section" id="api-status"><div class="section-heading"><div><div class="section-kicker">DEVELOPER INTEGRATION</div><h2>Backend API connection</h2><p>Connect the dashboard to your Java / Spring Boot backend.</p></div><span class="api-badge" id="apiBadge"><i></i> Demo mode</span></div>
+        <div class="panel api-panel"><div class="api-info"><div class="api-symbol">⌘</div><div><strong id="apiTitle">Using local demonstration data</strong><p id="apiDescription">No backend URL is configured. The dashboard is running with built-in sample data.</p></div></div><div class="api-config"><label for="apiBase">API base URL</label><div class="api-input-row"><input id="apiBase" type="url" placeholder="http://localhost:8080/api"><button id="connectApi" class="btn-primary">Connect API</button></div><small>Expected endpoints: <code>/dashboard/summary</code>, <code>/crime/areas</code>, <code>/crime/trends</code>, <code>/crime/predictions</code></small></div><div class="api-endpoints"><span><i></i> GET /dashboard/summary</span><span><i></i> GET /crime/areas</span><span><i></i> GET /crime/trends</span><span><i></i> GET /crime/predictions</span></div></div>
+      </section>
+      <footer class="footer"><span>© 2026 CrimeLink · Academic project prototype</span><span>Built for safer, data-informed communities <b>✳</b></span></footer>
+    </div>
+  </main>
+</div>
+<div class="toast-message" id="toastMessage" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body></html>

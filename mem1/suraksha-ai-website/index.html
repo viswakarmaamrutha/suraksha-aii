@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Suraksha AI — intelligent crime analysis and citizen safety portal." />
+  <title>Suraksha AI | Citizen Safety Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home" data-page="home">
+      <span class="brand-mark"><i class="bi bi-shield-lock-fill"></i></span>
+      <span>suraksha<span class="brand-ai">AI</span><small> CITIZEN SAFETY PORTAL</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link active" href="#home" data-page="home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#track" data-page="track">Track complaint</a></li>
+        <li class="nav-item"><a class="nav-link" href="#complaint" data-page="complaint">File a complaint</a></li>
+        <li class="nav-item"><a class="nav-link" href="#profile" data-page="profile">My profile</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-outline-light btn-sm px-3" href="#login" data-page="login">Sign in</a></li>
+        <li class="nav-item"><a class="btn btn-teal btn-sm px-3" href="#register" data-page="register">Create account</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section id="page-home" class="page active">
+    <section class="hero-section">
+      <div class="hero-grid"></div>
+      <div class="container position-relative">
+        <div class="row align-items-center min-vh-hero g-5">
+          <div class="col-lg-7">
+            <div class="eyebrow"><span class="pulse-dot"></span> INTELLIGENT CRIME ANALYSIS & CITIZEN SAFETY</div>
+            <h1>A safer community<br><span>starts with you.</span></h1>
+            <p class="hero-copy">Report incidents, stay informed, and follow your complaint journey — all in one secure digital space, designed to bring citizens and safety services closer.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#complaint" data-page="complaint" class="btn btn-teal btn-lg"> <i class="bi bi-plus-circle me-2"></i>File a complaint</a>
+              <a href="#track" data-page="track" class="btn btn-ghost btn-lg"><i class="bi bi-search me-2"></i>Track a complaint</a>
+            </div>
+            <div class="hero-note mt-4"><i class="bi bi-shield-check me-2"></i>Your information is handled with care and confidentiality.</div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-visual">
+              <div class="orb orb-one"></div><div class="orb orb-two"></div>
+              <div class="shield-illustration"><i class="bi bi-shield-fill-check"></i></div>
+              <div class="floating-card card-top"><span class="mini-icon"><i class="bi bi-activity"></i></span><div><strong>Connected safety</strong><small>One portal. Clear updates.</small></div><span class="status-dot"></span></div>
+              <div class="floating-card card-bottom"><span class="mini-icon teal"><i class="bi bi-lock-fill"></i></span><div><strong>Privacy focused</strong><small>Secure citizen access</small></div></div>
+              <div class="visual-caption">SURAKSHA AI <span>•</span> PROTECT. REPORT. CONNECT.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container"><div class="row g-3">
+        <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-person-check"></i><div><strong>Citizen-first</strong><small>Simple access</small></div></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-file-earmark-text"></i><div><strong>Digital reports</strong><small>Organized submissions</small></div></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-geo-alt"></i><div><strong>Track updates</strong><small>Follow progress</small></div></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><i class="bi bi-shield-lock"></i><div><strong>Privacy aware</strong><small>Protected access</small></div></div></div>
+      </div></div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-heading text-center"><div class="eyebrow dark">HOW SURAKSHA AI HELPS</div><h2>Safety services, made <span>accessible.</span></h2><p>Choose what you need and take the next step with confidence.</p></div>
+        <div class="row g-4 mt-2">
+          <div class="col-md-6 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-person-plus"></i></div><h5>Citizen registration</h5><p>Create your account to access personalized safety services.</p><a href="#register" data-page="register">Get started <i class="bi bi-arrow-right"></i></a></div></div>
+          <div class="col-md-6 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-file-earmark-plus"></i></div><h5>Digital complaints</h5><p>Submit incident details through a guided online form.</p><a href="#complaint" data-page="complaint">File a report <i class="bi bi-arrow-right"></i></a></div></div>
+          <div class="col-md-6 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-search"></i></div><h5>Complaint tracking</h5><p>Check the latest status using your complaint reference.</p><a href="#track" data-page="track">Track status <i class="bi bi-arrow-right"></i></a></div></div>
+          <div class="col-md-6 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-person-vcard"></i></div><h5>Citizen profile</h5><p>View your account information and submitted reports.</p><a href="#profile" data-page="profile">View profile <i class="bi bi-arrow-right"></i></a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="cta-section"><div class="container"><div class="cta-box"><div><div class="eyebrow">YOUR VOICE MATTERS</div><h2>Every report can make a difference.</h2><p>Sign in or create an account to access the citizen portal.</p></div><a href="#register" data-page="register" class="btn btn-teal btn-lg">Join Suraksha AI <i class="bi bi-arrow-up-right ms-2"></i></a></div></div></section>
+  </section>
+
+  <section id="page-register" class="page inner-page">
+    <div class="container"><div class="form-shell"><div class="form-intro"><div class="eyebrow">CREATE YOUR ACCOUNT</div><h1>Welcome to a safer <span>tomorrow.</span></h1><p>Register to submit and track complaints through the Suraksha AI citizen portal.</p><div class="form-art"><i class="bi bi-shield-check"></i><span>Citizen access<br>made simple.</span></div></div>
+      <div class="form-panel"><div class="form-title"><h2>Citizen registration</h2><p>Enter your details to create an account.</p></div>
+        <form id="registerForm" class="needs-validation" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="fullName" required placeholder="e.g. Priya Sharma"><div class="invalid-feedback">Please enter your full name.</div></div>
+            <div class="col-md-6"><label class="form-label">Mobile number</label><input class="form-control" name="phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"><div class="invalid-feedback">Enter a valid 10-digit mobile number.</div></div>
+            <div class="col-12"><label class="form-label">Email address</label><input type="email" class="form-control" name="email" required placeholder="you@example.com"><div class="invalid-feedback">Enter a valid email address.</div></div>
+            <div class="col-md-6"><label class="form-label">Password</label><input type="password" class="form-control" name="password" minlength="8" required placeholder="At least 8 characters"><div class="invalid-feedback">Use at least 8 characters.</div></div>
+            <div class="col-md-6"><label class="form-label">Confirm password</label><input type="password" class="form-control" name="confirmPassword" required placeholder="Re-enter password"><div class="invalid-feedback">Please confirm your password.</div></div>
+            <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" name="address" rows="2" required placeholder="House / street, area, city, state"></textarea><div class="invalid-feedback">Please enter your address.</div></div>
+            <div class="col-12 form-check ms-2"><input class="form-check-input" type="checkbox" id="terms" required><label class="form-check-label small" for="terms">I agree to the portal's terms and privacy notice.</label></div>
+            <div class="col-12"><button class="btn btn-teal w-100 btn-lg" type="submit">Create account <i class="bi bi-arrow-right ms-2"></i></button></div>
+          </div>
+          <div id="registerMessage" class="form-message" role="status"></div>
+        </form><p class="switch-form">Already registered? <a href="#login" data-page="login">Sign in</a></p>
+      </div></div></div>
+  </section>
+
+  <section id="page-login" class="page inner-page">
+    <div class="container"><div class="form-shell login-shell"><div class="form-intro"><div class="eyebrow">CITIZEN PORTAL</div><h1>Your safety journey, <span>in one place.</span></h1><p>Sign in to manage your profile, submit reports, and view complaint updates.</p><div class="form-art"><i class="bi bi-fingerprint"></i><span>Secure citizen<br>sign in.</span></div></div>
+      <div class="form-panel"><div class="form-title"><h2>Welcome back</h2><p>Enter your registered credentials.</p></div>
+        <form id="loginForm" novalidate><div class="mb-3"><label class="form-label">Email or mobile number</label><input class="form-control" name="identity" required placeholder="Enter email or mobile number"></div><div class="mb-3"><label class="form-label">Password</label><input type="password" class="form-control" name="password" required placeholder="Enter your password"></div><div class="d-flex justify-content-between align-items-center mb-4"><div class="form-check"><input class="form-check-input" type="checkbox" id="remember"><label class="form-check-label small" for="remember">Remember me</label></div><a href="#" class="small" id="forgotLink">Forgot password?</a></div><button class="btn btn-teal w-100 btn-lg">Sign in <i class="bi bi-arrow-right ms-2"></i></button><div id="loginMessage" class="form-message" role="status"></div></form><p class="switch-form">New to Suraksha AI? <a href="#register" data-page="register">Create an account</a></p>
+      </div></div></div>
+  </section>
+
+  <section id="page-complaint" class="page inner-page">
+    <div class="container"><div class="page-heading"><div class="eyebrow dark">REPORT AN INCIDENT</div><h1>Submit a digital <span>complaint.</span></h1><p>Share the details below. Fields marked with * are required.</p></div>
+      <div class="content-card"><form id="complaintForm" novalidate><div class="form-section-title"><span>01</span><div><h4>Incident information</h4><p>Tell us what happened.</p></div></div><div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Complaint category *</label><select class="form-select" name="category" required><option value="">Select category</option><option>Theft / Burglary</option><option>Cybercrime / Online fraud</option><option>Harassment</option><option>Missing person</option><option>Assault / Violence</option><option>Traffic incident</option><option>Other</option></select></div>
+        <div class="col-md-6"><label class="form-label">Incident date *</label><input type="date" class="form-control" name="incidentDate" required></div>
+        <div class="col-12"><label class="form-label">Incident location *</label><input class="form-control" name="location" required placeholder="Area, landmark, city"></div>
+        <div class="col-12"><label class="form-label">Describe the incident *</label><textarea class="form-control" rows="5" name="description" required minlength="20" placeholder="Include relevant details such as what happened, when, and any other useful information."></textarea><div class="form-hint">Please provide at least 20 characters. Avoid including passwords or financial PINs.</div></div>
+        <div class="col-md-6"><label class="form-label">Date and time reported</label><input class="form-control" value="Auto-filled on submission" disabled></div>
+        <div class="col-md-6"><label class="form-label">Supporting evidence (optional)</label><input type="file" class="form-control" name="evidence" accept="image/*,.pdf"></div>
+      </div><hr class="my-4"><div class="form-section-title"><span>02</span><div><h4>Contact details</h4><p>How can the team reach you?</p></div></div><div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Your full name *</label><input class="form-control" name="citizenName" required placeholder="Full name"></div>
+        <div class="col-md-6"><label class="form-label">Contact number *</label><input class="form-control" name="citizenPhone" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"></div>
+        <div class="col-12"><label class="form-label">Email address</label><input type="email" class="form-control" name="citizenEmail" placeholder="you@example.com"></div>
+        <div class="col-12 form-check ms-2"><input class="form-check-input" type="checkbox" id="truthCheck" required><label class="form-check-label small" for="truthCheck">I confirm that the information provided is accurate to the best of my knowledge.</label></div>
+        <div class="col-12 d-flex flex-wrap gap-3 align-items-center"><button class="btn btn-teal btn-lg" type="submit">Submit complaint <i class="bi bi-send ms-2"></i></button><span class="form-hint">You will receive a reference number after successful submission.</span></div>
+      </div><div id="complaintMessage" class="form-message" role="status"></div></form></div>
+    </div>
+  </section>
+
+  <section id="page-track" class="page inner-page">
+    <div class="container"><div class="page-heading"><div class="eyebrow dark">COMPLAINT STATUS</div><h1>Stay informed. <span>Track progress.</span></h1><p>Enter the reference number you received after submitting your complaint.</p></div>
+      <div class="track-search"><form id="trackForm" class="row g-2"><div class="col-md"><label class="visually-hidden" for="reference">Complaint reference</label><input id="reference" class="form-control form-control-lg" placeholder="e.g. SAI-2026-000123" required></div><div class="col-md-auto"><button class="btn btn-teal btn-lg w-100">Track complaint <i class="bi bi-search ms-2"></i></button></div></form><div class="form-hint mt-3"><i class="bi bi-info-circle me-1"></i>For this frontend preview, try a reference generated after submitting a complaint in this browser.</div></div>
+      <div id="trackingResult" class="tracking-result"></div>
+    </div>
+  </section>
+
+  <section id="page-profile" class="page inner-page">
+    <div class="container"><div class="page-heading"><div class="eyebrow dark">MY ACCOUNT</div><h1>Your citizen <span>profile.</span></h1><p>Review your account details and complaint activity.</p></div>
+      <div class="profile-grid"><div class="content-card profile-card"><div class="avatar"><i class="bi bi-person"></i></div><h3 id="profileName">Guest citizen</h3><p id="profileEmail" class="muted">Sign in to view your details</p><div class="profile-divider"></div><div class="profile-detail"><span>Account status</span><strong><i class="bi bi-circle-fill text-success me-1"></i> Preview mode</strong></div><div class="profile-detail"><span>Member since</span><strong>—</strong></div><a href="#login" data-page="login" class="btn btn-outline-teal w-100 mt-4">Sign in to your account</a></div>
+      <div class="content-card"><div class="d-flex justify-content-between align-items-center mb-3"><div><h4 class="mb-1">My complaints</h4><p class="muted mb-0">Reports submitted from this browser.</p></div><span class="count-pill" id="complaintCount">0 reports</span></div><div id="profileComplaints" class="empty-state"><i class="bi bi-folder2-open"></i><strong>No complaints yet</strong><span>Your submitted reports will appear here.</span><a href="#complaint" data-page="complaint">Submit your first complaint</a></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><div class="row gy-4 align-items-center"><div class="col-md-6"><a class="navbar-brand d-inline-flex align-items-center gap-2" href="#home" data-page="home"><span class="brand-mark"><i class="bi bi-shield-lock-fill"></i></span><span>suraksha<span class="brand-ai">AI</span></span></a><p class="footer-copy mt-3">A digital citizen safety experience. Built to make reporting and information access simpler.</p></div><div class="col-md-6 text-md-end"><div class="footer-links"><a href="#home" data-page="home">Home</a><a href="#complaint" data-page="complaint">File a complaint</a><a href="#track" data-page="track">Track status</a><a href="#profile" data-page="profile">My profile</a></div><small>© 2026 Suraksha AI. Project demonstration interface.</small></div></div></div></footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast" role="status"><div class="toast-header"><i class="bi bi-shield-check text-success me-2"></i><strong class="me-auto">Suraksha AI</strong><button type="button" class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body" id="toastBody"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
