@@ -1,0 +1,1371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraksha AI | Crime Analytics</title>
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1220;
+            color: white;
+        }
+
+        header {
+            background: #111c30;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #26344c;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            font-size: 26px;
+        }
+
+        header p {
+            color: #9caec5;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .status {
+            color: #4ade80;
+            font-size: 13px;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #94a3b8;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #263b57;
+        }
+
+        .card p {
+            color: #9caec5;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            margin-top: 15px;
+            color: #38bdf8;
+        }
+
+        .card:nth-child(2) h2 {
+            color: #fb923c;
+        }
+
+        .card:nth-child(3) h2 {
+            color: #4ade80;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #263b57;
+            min-height: 250px;
+        }
+
+        .panel h3 {
+            margin-bottom: 22px;
+            font-size: 18px;
+        }
+
+        .bar-item {
+            margin-bottom: 20px;
+        }
+
+        .bar-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .bar-bg {
+            height: 10px;
+            background: #293951;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #38bdf8;
+            border-radius: 10px;
+        }
+
+        .area-bar {
+            background: #4ade80;
+        }
+
+        .empty {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        footer {
+            text-align: center;
+            color: #718096;
+            padding: 30px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .cards, .content {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            main {
+                padding: 18px;
+            }
+        }
+    #dateFilterResults input {
+    padding: 10px;
+    margin: 8px;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    background: #1e293b;
+    color: white;
+}
+
+#dateFilterResults button,
+button[onclick="filterByDate()"] {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>🛡️ SURAKSHA AI</h1>
+        <p>Intelligent Crime Analysis & Management System</p>
+    </div>
+    <div class="status">● System Dashboard</div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Crime Analytics Dashboard</h2>
+        <p>Monitor crime reports and analyze reported crime patterns.</p>
+    </section>
+
+<section class="panel" style="margin-bottom: 25px;">
+    <h3>📝 Register a New Complaint</h3>
+
+    <form id="complaintForm">
+
+        <label>Crime Type</label>
+        <select id="crimeType" required>
+            <option value="">Select Crime Type</option>
+            <option value="Theft">Theft</option>
+            <option value="Robbery">Robbery</option>
+            <option value="Assault">Assault</option>
+            <option value="Harassment">Harassment</option>
+            <option value="Cyber Crime">Cyber Crime</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Location</label>
+        <input type="text" id="location"
+               placeholder="Enter area, Bengaluru" required>
+
+        <br><br>
+
+        <label>Description</label>
+        <textarea id="description"
+                  placeholder="Describe the incident"
+                  required></textarea>
+
+        <br><br>
+
+        <label>Complaint Date</label>
+        <input type="date" id="complaintDate" required>
+
+        <br><br>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+</section>
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Total Complaints</p>
+            <h2 id="total">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Most Reported Crime</p>
+            <h2 id="mostCrime">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Reported Crime Types</p>
+            <h2 id="crimeTypes">--</h2>
+        </div>
+
+    </section>
+
+<section class="panel" style="margin-bottom: 25px; overflow-x: auto;">
+    <h3>📋 All Registered Complaints</h3>
+
+    <table id="complaintsTable" style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="color: #38bdf8;">
+                <th>ID</th>
+                <th>Crime Type</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="complaintsTableBody">
+            <tr>
+                <td colspan="6">Loading complaints...</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+<section class="panel" style="margin-bottom: 25px;">
+    <h3>🚨 Crime Risk Analysis</h3>
+
+    <div id="riskAnalysis">
+        <p>Loading crime risk analysis...</p>
+    </div>
+</section>
+<section class="panel" style="margin-bottom: 25px;">
+<h3>🗺️ Bengaluru Crime Heatmap</h3>
+
+<label>Filter by Crime Type:</label>
+<select id="crimeFilter" onchange="loadCrimeMap()">
+    <option value="All">All Crimes</option>
+    <option value="Theft">Theft</option>
+    <option value="Robbery">Robbery</option>
+    <option value="Assault">Assault</option>
+    <option value="Harassment">Harassment</option>
+    <option value="Cyber Crime">Cyber Crime</option>
+    <option value="Other">Other</option>
+</select>
+
+<br><br>
+
+<div id="map" style="height: 400px; width: 100%; border-radius: 10px;"></div>
+    <div id="crimeHeatmap">
+        <p>Loading crime heatmap...</p>
+    </div>
+</section>
+    <section class="content">
+
+        <div class="panel">
+            <h3>📊 Crime-wise Statistics</h3>
+            <div id="crimeChart">
+                <p class="empty">Loading crime statistics...</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>📍 Area-wise Statistics</h3>
+            <div id="locationChart">
+                <p class="empty">Loading location statistics...</p>
+            </div>
+        </div>
+
+    </section>
+    <section class="panel" style="margin-top: 25px;">
+    <h3>🔎 Advanced Complaint Search</h3>
+
+    <input
+        type="text"
+        id="searchLocation"
+        placeholder="Search by location..."
+    >
+
+    <select id="searchCrimeType">
+        <option value="All">All Crime Types</option>
+        <option value="Theft">Theft</option>
+        <option value="Robbery">Robbery</option>
+        <option value="Assault">Assault</option>
+        <option value="Harassment">Harassment</option>
+        <option value="Cyber Crime">Cyber Crime</option>
+        <option value="Other">Other</option>
+    </select>
+   
+    <button onclick="searchComplaints()">Search</button>
+    <div id="searchResults" style="margin-top: 20px;">
+    Search results will appear here.
+</div>
+</section>
+
+<section class="panel" style="margin-top: 25px;">
+    <h3>🧬 Crime DNA — Pattern Fingerprint</h3>
+
+    <p style="color: #94a3b8; margin-bottom: 20px;">
+        Identify patterns from registered complaints
+    </p>
+
+    <div id="crimeDNA">
+        Loading Crime DNA analysis...
+    </div>
+</section>
+<section class="panel" style="margin-top: 25px;">
+    <h3>🤖 AI-Based Crime Insights</h3>
+
+    <p style="color: #94a3b8; margin-bottom: 20px;">
+        Automated insights from registered complaint data
+    </p>
+
+    <div id="aiInsights">
+        Generating crime insights...
+    </div>
+</section>
+
+<section class="panel" style="margin-top: 25px;">
+    <h3>📅 Filter Complaints by Date</h3>
+
+    <label>Start Date:</label>
+    <input type="date" id="startDate">
+
+    <br><br>
+
+    <label>End Date:</label>
+    <input type="date" id="endDate">
+
+    <br><br>
+
+    <button onclick="filterByDate()">Filter</button>
+
+    <div id="dateFilterResults" style="margin-top: 20px;">
+        Select dates to filter complaints.
+    </div>
+</section>
+<!-- EXISTING MONTHLY ANALYSIS SECTION -->
+<section class="panel" style="margin-top: 25px;">
+    <h3>📅 Monthly Crime Analysis</h3>
+
+    <p style="color: #94a3b8; margin-bottom: 20px;">
+        Monthly comparison of reported crimes
+    </p>
+
+    <div id="monthlyAnalysis">
+        Loading monthly analysis...
+    </div>
+</section>
+<!-- CRIME COMPARISON SECTION -->
+<section class="panel" style="margin-top: 25px;">
+    <h3>📊 Crime Comparison Analysis</h3>
+
+    <p style="color: #94a3b8; margin-bottom: 20px;">
+        Compare the number of complaints across different crime types
+    </p>
+
+    <div id="crimeComparison">
+        Loading crime comparison...
+    </div>
+</section>
+  <!-- NEW CRIME TRENDS SECTION -->
+    <section class="panel" style="margin-top: 25px;">
+        <h3>📈 Crime Trends Analysis</h3>
+
+        <p style="color: #94a3b8; margin-bottom: 20px;">
+            Daily complaint reports over time
+        </p>
+
+        <div id="crimeTrends">
+            Loading crime trends...
+        </div>
+    </section>
+
+  <button onclick="
+    loadDashboard();
+    loadComplaints();
+    loadRiskAnalysis();
+    loadCrimeHeatmap();
+    loadCrimeMap();
+    loadCrimeTrends();
+    loadCrimeDNA();
+    loadMonthlyAnalysis();
+    loadAIInsights();
+    loadCrimeComparison();
+
+">↻ Refresh Dashboard</button>
+
+</main>
+
+<footer>
+    SURAKSHA AI | Intelligent Crime Analysis System
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+    const API = "/complaints/statistics";
+const map = L.map('map').setView([12.9716, 77.5946], 11);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+const markerLayer = L.layerGroup().addTo(map);
+
+const areaCoordinates = {
+
+    // EXISTING LOCATIONS
+    "jayanagar": [12.9250, 77.5838],
+    "rajajinagar": [13.0108, 77.5550],
+    "btm layout": [12.9166, 77.6101],
+    "koramangala": [12.9352, 77.6245],
+    "malleshwaram": [13.0035, 77.5643],
+    "indiranagar": [12.9784, 77.6408],
+    "whitefield": [12.9698, 77.7500],
+    "basavanagudi": [12.9435, 77.5688],
+
+    // CENTRAL BENGALURU
+    "chickpet": [12.9676, 77.5782],
+    "chickpete": [12.9676, 77.5782],
+    "chikkapete": [12.9676, 77.5782],
+    "chickkapete": [12.9676, 77.5782],
+    "shivajinagar": [12.9850, 77.6050],
+    "mg road": [12.9756, 77.6066],
+    "cubbon park": [12.9763, 77.5929],
+    "majestic": [12.9767, 77.5713],
+    "gandhinagar": [12.9780, 77.5780],
+    "chamarajpet": [12.9560, 77.5630],
+    "cottonpet": [12.9670, 77.5700],
+    "seshadri road": [12.9840, 77.5840],
+    "vasanth nagar": [12.9900, 77.5930],
+    "richmond town": [12.9640, 77.6010],
+    "frazer town": [12.9980, 77.6130],
+    "fraser town": [12.9980, 77.6130],
+    "ulsoor": [12.9810, 77.6200],
+    "halasuru": [12.9810, 77.6200],
+    "shivaji nagar": [12.9850, 77.6050],
+    "commercial street": [12.9830, 77.6060],
+    "sadashivanagar": [13.0060, 77.5800],
+
+    // NORTH BENGALURU
+    "hebbal": [13.0350, 77.5970],
+    "yelahanka": [13.1007, 77.5963],
+    "jakkur": [13.0780, 77.6060],
+    "thanisandra": [13.0560, 77.6320],
+    "hennur": [13.0350, 77.6440],
+    "nagawara": [13.0430, 77.6210],
+    "rt nagar": [13.0220, 77.5950],
+    "r t nagar": [13.0220, 77.5950],
+    "mathikere": [13.0320, 77.5570],
+    "yeshwanthpur": [13.0230, 77.5500],
+    "peenya": [13.0320, 77.5200],
+    "jalahalli": [13.0460, 77.5480],
+    "vidyaranyapura": [13.0760, 77.5570],
+    "sanjaynagar": [13.0350, 77.5700],
+    "sahakara nagar": [13.0620, 77.5920],
+    "hbr layout": [13.0350, 77.6280],
+    "kalyan nagar": [13.0230, 77.6400],
+    "horamavu": [13.0280, 77.6600],
+    "banaswadi": [13.0140, 77.6500],
+
+    // EAST BENGALURU
+    "marathahalli": [12.9550, 77.6980],
+    "bellandur": [12.9260, 77.6760],
+    "brookefield": [12.9660, 77.7160],
+    "kr puram": [13.0070, 77.6960],
+    "hoodi": [12.9910, 77.7160],
+    "kadugodi": [12.9897, 77.7588],
+    "varthur": [12.9396, 77.7480],
+    "sarjapur road": [12.8970, 77.6951],
+    "domlur": [12.9600, 77.6380],
+    "cv raman nagar": [12.9850, 77.6630],
+    "c v raman nagar": [12.9850, 77.6630],
+    "kaggadasapura": [12.9850, 77.6750],
+    "mahadevapura": [12.9900, 77.7040],
+    "panathur": [12.9350, 77.7000],
+    "doddanekkundi": [12.9750, 77.6900],
+    "brookefield": [12.9660, 77.7160],
+
+    // SOUTH BENGALURU
+    "jp nagar": [12.9060, 77.5850],
+    "j p nagar": [12.9060, 77.5850],
+    "banashankari": [12.9255, 77.5468],
+    "hsr layout": [12.9120, 77.6440],
+    "electronic city": [12.8452, 77.6602],
+    "bommanahalli": [12.9028, 77.6210],
+    "bommasandra": [12.8160, 77.6910],
+    "begur": [12.8780, 77.6240],
+    "hulimavu": [12.8800, 77.6040],
+    "arekere": [12.8870, 77.6000],
+    "bannerghatta road": [12.8930, 77.5970],
+    "uttarahalli": [12.9088, 77.5460],
+    "kumaraswamy layout": [12.9050, 77.5600],
+    "padmanabhanagar": [12.9150, 77.5580],
+    "chikkalasandra": [12.9120, 77.5470],
+    "gottigere": [12.8590, 77.5900],
+    "konanakunte": [12.8830, 77.5680],
+    "hongasandra": [12.9000, 77.6220],
+    "singasandra": [12.8730, 77.6410],
+    "yelahalli": [12.8720, 77.6200],
+
+    // WEST BENGALURU
+    "vijayanagar": [12.9719, 77.5380],
+    "nagarbhavi": [12.9590, 77.5100],
+    "kengeri": [12.9080, 77.4848],
+    "rr nagar": [12.9265, 77.5193],
+    "rajarajeshwari nagar": [12.9265, 77.5193],
+    "basaveshwaranagar": [12.9910, 77.5380],
+    "mahalakshmi layout": [13.0140, 77.5510],
+    "kamakshipalya": [12.9850, 77.5350],
+    "magadi road": [12.9778, 77.5440],
+    "deepanjali nagar": [12.9640, 77.5590],
+    "attiguppe": [12.9650, 77.5360],
+    "nayandahalli": [12.9450, 77.5260]
+};
+
+    async function loadDashboard() {
+
+        try {
+
+            const totalResponse = await fetch(API + "/total-count");
+            const total = await totalResponse.json();
+
+            document.getElementById("total").textContent = total;
+
+            const mostResponse = await fetch(API + "/most-reported-crime");
+            const mostCrime = await mostResponse.text();
+
+            document.getElementById("mostCrime").textContent =
+                mostCrime.replaceAll('"', '') || "No data";
+
+            const crimeResponse = await fetch(API + "/crime-types");
+            const crimeData = await crimeResponse.json();
+
+            document.getElementById("crimeTypes").textContent =
+                crimeData.length;
+
+            renderBars("crimeChart", crimeData, false);
+
+            const locationResponse = await fetch(API + "/locations");
+            const locationData = await locationResponse.json();
+
+            renderBars("locationChart", locationData, true);
+
+        } catch (error) {
+
+            document.getElementById("total").textContent = "Error";
+            document.getElementById("mostCrime").textContent = "--";
+            document.getElementById("crimeTypes").textContent = "--";
+
+            document.getElementById("crimeChart").textContent =
+                "Unable to load data. Check whether the backend is running.";
+
+            document.getElementById("locationChart").textContent =
+                "Unable to load data. Check whether the backend is running.";
+
+            console.error(error);
+        }
+    }
+
+    function renderBars(elementId, data, isLocation) {
+
+        const container = document.getElementById(elementId);
+        container.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            container.textContent = "No data available";
+            return;
+        }
+
+        const maxValue = Math.max(...data.map(item => Number(item[1])));
+
+        data.forEach(item => {
+
+            const name = document.createElement("div");
+            name.className = "bar-info";
+
+            const label = document.createElement("span");
+            label.textContent = item[0] || "Unknown";
+
+            const count = document.createElement("span");
+            count.textContent = item[1];
+
+            name.appendChild(label);
+            name.appendChild(count);
+
+            const background = document.createElement("div");
+            background.className = "bar-bg";
+
+            const fill = document.createElement("div");
+            fill.className = isLocation
+                ? "bar-fill area-bar"
+                : "bar-fill";
+
+            fill.style.width =
+                (Number(item[1]) / maxValue * 100) + "%";
+
+            background.appendChild(fill);
+
+            const itemBox = document.createElement("div");
+            itemBox.className = "bar-item";
+
+            itemBox.appendChild(name);
+            itemBox.appendChild(background);
+
+            container.appendChild(itemBox);
+        });
+    }
+
+async function loadComplaints() {
+
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const tableBody = document.getElementById("complaintsTableBody");
+        tableBody.innerHTML = "";
+
+        if (complaints.length === 0) {
+            tableBody.innerHTML =
+                "<tr><td colspan='6'>No complaints found</td></tr>";
+            return;
+        }
+
+        complaints.forEach(complaint => {
+
+            const row = document.createElement("tr");
+
+            [
+                complaint.id,
+                complaint.crimeType,
+                complaint.location,
+                complaint.description,
+                complaint.complaintDate
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                cell.style.padding = "12px";
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.style.background = "#dc2626";
+
+            deleteButton.addEventListener("click", async () => {
+                if (confirm("Are you sure you want to delete this complaint?")) {
+                    const result = await fetch("/complaints/" + complaint.id, {
+                        method: "DELETE"
+                    });
+
+                    if (result.ok) {
+                        alert("Complaint deleted successfully!");
+                        loadComplaints();
+                        loadDashboard();
+                        loadRiskAnalysis();
+                        loadCrimeHeatmap();
+                        loadCrimeMap(); 
+                        loadCrimeTrends();
+                        loadCrimeDNA();
+                        loadMonthlyAnalysis();
+                        loadAIInsights();
+                        loadCrimeComparison();
+                    } else {
+                        alert("Unable to delete complaint.");
+                    }
+                }
+            });
+
+            actionCell.appendChild(deleteButton);
+            row.appendChild(actionCell);
+
+            tableBody.appendChild(row);
+        });
+
+    } catch (error) {
+        document.getElementById("complaintsTableBody").textContent =
+            "Unable to load complaints.";
+        console.error(error);
+    }
+}
+async function loadRiskAnalysis() {
+    try {
+        const response = await fetch("/complaints/statistics/locations");
+        const locations = await response.json();
+
+        const container = document.getElementById("riskAnalysis");
+        container.innerHTML = "";
+
+        if (locations.length === 0) {
+            container.textContent = "No crime data available.";
+            return;
+        }
+
+        locations.forEach(item => {
+            const count = Number(item[1]);
+
+            let risk = "Low Risk";
+            let color = "#4ade80";
+
+            if (count >= 3) {
+                risk = "High Risk";
+                color = "#f87171";
+            } else if (count >= 2) {
+                risk = "Medium Risk";
+                color = "#fb923c";
+            }
+
+            const box = document.createElement("p");
+            box.style.padding = "12px";
+            box.style.marginBottom = "10px";
+            box.style.background = "#293951";
+            box.style.borderRadius = "8px";
+            box.style.borderLeft = "5px solid " + color;
+            box.textContent = item[0] + " — " + risk +
+                " (" + count + " complaints)";
+
+            container.appendChild(box);
+        });
+    } catch (error) {
+        document.getElementById("riskAnalysis").textContent =
+            "Unable to load risk analysis.";
+        console.error(error);
+    }
+}
+
+
+async function loadCrimeHeatmap() {
+    try {
+        const response = await fetch("/complaints/statistics/locations");
+        const locations = await response.json();
+
+        const container = document.getElementById("crimeHeatmap");
+        container.innerHTML = "";
+
+        if (locations.length === 0) {
+            container.textContent = "No crime data available.";
+            return;
+        }
+
+        locations.forEach(item => {
+            const count = Number(item[1]);
+
+            let color = "#166534";
+
+            if (count >= 3) {
+                color = "#991b1b";
+            } else if (count >= 2) {
+                color = "#9a3412";
+            }
+
+            const tile = document.createElement("div");
+            tile.style.background = color;
+            tile.style.padding = "20px";
+            tile.style.marginBottom = "12px";
+            tile.style.borderRadius = "10px";
+
+            const area = document.createElement("h3");
+            area.textContent = item[0];
+
+            const total = document.createElement("p");
+            total.textContent = count + " reported complaints";
+
+            tile.appendChild(area);
+            tile.appendChild(total);
+            container.appendChild(tile);
+        });
+
+    } catch (error) {
+    document.getElementById("crimeHeatmap").textContent =
+        "Unable to load crime heatmap.";
+    console.error(error);
+}
+    
+}
+async function loadCrimeMap() {
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const selectedCrime =
+            document.getElementById("crimeFilter").value;
+
+        markerLayer.clearLayers();
+
+        const filteredComplaints = selectedCrime === "All"
+            ? complaints
+            : complaints.filter(c => c.crimeType === selectedCrime);
+
+        const counts = {};
+
+        filteredComplaints.forEach(complaint => {
+            const location = complaint.location;
+            counts[location] = (counts[location] || 0) + 1;
+        });
+
+        Object.entries(counts).forEach(([location, count]) => {
+            const area = location.toLowerCase();
+
+            const matchedArea = Object.keys(areaCoordinates).find(
+                key => area.includes(key)
+            );
+
+            if (!matchedArea) return;
+
+            let color = "#4ade80";
+            let risk = "Low Risk";
+
+            if (count >= 3) {
+                color = "#f87171";
+                risk = "High Risk";
+            } else if (count >= 2) {
+                color = "#fb923c";
+                risk = "Medium Risk";
+            }
+
+            L.circleMarker(areaCoordinates[matchedArea], {
+                radius: 12,
+                color: color,
+                fillColor: color,
+                fillOpacity: 0.8,
+                weight: 2
+            })
+            .addTo(markerLayer)
+            .bindPopup(
+                "<b>" + location + "</b><br>" +
+                selectedCrime + "<br>" +
+                count + " complaints<br>" +
+                "<b>" + risk + "</b>"
+            );
+        });
+
+    } catch (error) {
+        console.error("Unable to load crime map:", error);
+    }
+}
+async function searchComplaints() {
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const location = document.getElementById("searchLocation").value.toLowerCase();
+        const crimeType = document.getElementById("searchCrimeType").value;
+
+        const results = complaints.filter(complaint => {
+            const matchesLocation = complaint.location.toLowerCase().includes(location);
+
+            const matchesCrime = crimeType === "All" ||
+                complaint.crimeType === crimeType;
+
+            return matchesLocation && matchesCrime;
+        });
+
+        const container = document.getElementById("searchResults");
+        container.innerHTML = "";
+
+        if (results.length === 0) {
+            container.textContent = "No matching complaints found.";
+            return;
+        }
+
+        results.forEach(complaint => {
+            const item = document.createElement("div");
+            item.style.padding = "12px";
+            item.style.marginBottom = "10px";
+            item.style.background = "#293951";
+            item.style.borderRadius = "8px";
+
+            item.innerHTML =
+                "<b>Crime:</b> " + complaint.crimeType + "<br>" +
+                "<b>Location:</b> " + complaint.location + "<br>" +
+                "<b>Date:</b> " + complaint.complaintDate + "<br>" +
+                "<b>Description:</b> " + complaint.description;
+
+            container.appendChild(item);
+        });
+
+    } catch (error) {
+        document.getElementById("searchResults").textContent =
+            "Unable to search complaints.";
+        console.error(error);
+    }
+}
+async function loadCrimeDNA() {
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const container = document.getElementById("crimeDNA");
+        container.innerHTML = "";
+
+        if (complaints.length === 0) {
+            container.textContent = "No complaint data available.";
+            return;
+        }
+
+        const crimeCounts = {};
+        const locationCounts = {};
+
+        complaints.forEach(complaint => {
+            crimeCounts[complaint.crimeType] =
+                (crimeCounts[complaint.crimeType] || 0) + 1;
+
+            locationCounts[complaint.location] =
+                (locationCounts[complaint.location] || 0) + 1;
+        });
+
+        const topCrime = Object.entries(crimeCounts)
+            .sort((a, b) => b[1] - a[1])[0];
+
+        const topLocation = Object.entries(locationCounts)
+            .sort((a, b) => b[1] - a[1])[0];
+
+        container.innerHTML = `
+            <p><b>Total complaints analysed:</b> ${complaints.length}</p>
+            <p><b>Most reported crime:</b> ${topCrime[0]} (${topCrime[1]})</p>
+            <p><b>Most reported location:</b> ${topLocation[0]} (${topLocation[1]})</p>
+        `;
+
+    } catch (error) {
+        document.getElementById("crimeDNA").textContent =
+            "Unable to load Crime DNA analysis.";
+        console.error(error);
+    }
+}
+async function loadAIInsights() {
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const container = document.getElementById("aiInsights");
+        container.innerHTML = "";
+
+        if (complaints.length === 0) {
+            container.textContent = "No complaints available for analysis.";
+            return;
+        }
+
+        const crimeCounts = {};
+        const locationCounts = {};
+
+        complaints.forEach(complaint => {
+            crimeCounts[complaint.crimeType] =
+                (crimeCounts[complaint.crimeType] || 0) + 1;
+
+            locationCounts[complaint.location] =
+                (locationCounts[complaint.location] || 0) + 1;
+        });
+
+        const topCrime = Object.entries(crimeCounts)
+            .sort((a, b) => b[1] - a[1])[0];
+
+        const topLocation = Object.entries(locationCounts)
+            .sort((a, b) => b[1] - a[1])[0];
+
+        const insights = [
+            "Total complaints analysed: " + complaints.length,
+            "Most reported crime: " + topCrime[0] + " (" + topCrime[1] + ")",
+            "Location with most complaints: " + topLocation[0] + " (" + topLocation[1] + ")",
+            "Number of different crime types: " + Object.keys(crimeCounts).length
+        ];
+
+        insights.forEach(message => {
+            const item = document.createElement("p");
+            item.textContent = "🔹 " + message;
+            item.style.padding = "12px";
+            item.style.marginBottom = "10px";
+            item.style.background = "#293951";
+            item.style.borderRadius = "8px";
+
+            container.appendChild(item);
+        });
+    } catch (error) {
+        document.getElementById("aiInsights").textContent =
+            "Unable to generate crime insights.";
+        console.error(error);
+    }
+}
+
+async function loadMonthlyAnalysis() {
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const container = document.getElementById("monthlyAnalysis");
+        container.innerHTML = "";
+
+        if (complaints.length === 0) {
+            container.textContent = "No complaint data available.";
+            return;
+        }
+
+        const monthlyCounts = {};
+
+        complaints.forEach(complaint => {
+            const date = complaint.complaintDate;
+            if (!date) return;
+
+            const month = date.substring(0, 7);
+            monthlyCounts[month] = (monthlyCounts[month] || 0) + 1;
+        });
+
+        const entries = Object.entries(monthlyCounts)
+            .sort((a, b) => a[0].localeCompare(b[0]));
+
+        if (entries.length === 0) {
+            container.textContent = "No complaint dates available.";
+            return;
+        }
+
+        const highest = Math.max(...entries.map(item => item[1]));
+
+        entries.forEach(([month, count]) => {
+            const row = document.createElement("div");
+            row.style.marginBottom = "18px";
+
+            const label = document.createElement("p");
+            label.textContent = month + " — " + count + " complaints";
+            label.style.marginBottom = "8px";
+
+            const background = document.createElement("div");
+            background.style.height = "12px";
+            background.style.background = "#293951";
+            background.style.borderRadius = "8px";
+            background.style.overflow = "hidden";
+
+            const bar = document.createElement("div");
+            bar.style.height = "100%";
+            bar.style.width = (count / highest * 100) + "%";
+            bar.style.background = "#38bdf8";
+            bar.style.borderRadius = "8px";
+
+            background.appendChild(bar);
+            row.appendChild(label);
+            row.appendChild(background);
+            container.appendChild(row);
+        });
+
+        const summary = document.createElement("p");
+        summary.style.marginTop = "15px";
+        summary.style.color = "#4ade80";
+        summary.textContent =
+            "Highest complaints: " +
+            entries.find(item => item[1] === highest)[0] +
+            " (" + highest + " complaints)";
+        container.appendChild(summary);
+
+    } catch (error) {
+        document.getElementById("monthlyAnalysis").textContent =
+            "Unable to load monthly analysis.";
+        console.error(error);
+    }
+}
+async function loadCrimeComparison() {
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const container = document.getElementById("crimeComparison");
+        container.innerHTML = "";
+
+        if (complaints.length === 0) {
+            container.textContent = "No complaint data available.";
+            return;
+        }
+
+        const crimeCounts = {};
+
+        complaints.forEach(complaint => {
+            const crime = complaint.crimeType || "Unknown";
+            crimeCounts[crime] = (crimeCounts[crime] || 0) + 1;
+        });
+
+        const entries = Object.entries(crimeCounts)
+            .sort((a, b) => b[1] - a[1]);
+
+        const highest = Math.max(...entries.map(item => item[1]));
+
+        entries.forEach(([crime, count]) => {
+            const row = document.createElement("div");
+            row.style.marginBottom = "18px";
+
+            const label = document.createElement("p");
+            label.textContent = crime + " — " + count + " complaint(s)";
+            label.style.marginBottom = "8px";
+
+            const background = document.createElement("div");
+            background.style.height = "14px";
+            background.style.background = "#293951";
+            background.style.borderRadius = "8px";
+            background.style.overflow = "hidden";
+
+            const bar = document.createElement("div");
+            bar.style.height = "100%";
+            bar.style.width = (count / highest * 100) + "%";
+            bar.style.background = "#a78bfa";
+            bar.style.borderRadius = "8px";
+
+            background.appendChild(bar);
+            row.appendChild(label);
+            row.appendChild(background);
+            container.appendChild(row);
+        });
+
+        const summary = document.createElement("p");
+        summary.style.marginTop = "15px";
+        summary.style.color = "#4ade80";
+        summary.textContent =
+            "Most reported crime: " + entries[0][0] +
+            " (" + entries[0][1] + " complaints)";
+
+        container.appendChild(summary);
+
+    } catch (error) {
+        document.getElementById("crimeComparison").textContent =
+            "Unable to load crime comparison.";
+        console.error(error);
+    }
+}
+async function loadCrimeTrends() {
+    try {
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const container = document.getElementById("crimeTrends");
+        container.innerHTML = "";
+
+        if (complaints.length === 0) {
+            container.textContent = "No complaint data available.";
+            return;
+        }
+
+        const dailyCounts = {};
+
+        complaints.forEach(complaint => {
+            const date = complaint.complaintDate;
+            const crime = complaint.crimeType;
+
+            if (!date) return;
+
+            if (!dailyCounts[date]) {
+                dailyCounts[date] = {};
+            }
+
+            dailyCounts[date][crime] =
+                (dailyCounts[date][crime] || 0) + 1;
+        });
+
+        const entries = Object.entries(dailyCounts)
+            .sort((a, b) => a[0].localeCompare(b[0]));
+
+        if (entries.length === 0) {
+            container.textContent = "No complaint dates available.";
+            return;
+        }
+
+        entries.forEach(([date, crimes]) => {
+            const section = document.createElement("div");
+            section.style.marginBottom = "20px";
+
+            const heading = document.createElement("h4");
+            heading.textContent = date;
+            heading.style.marginBottom = "10px";
+            section.appendChild(heading);
+
+            Object.entries(crimes).forEach(([crime, count]) => {
+                const line = document.createElement("p");
+                line.textContent = crime + ": " + count + " complaint(s)";
+                line.style.marginBottom = "6px";
+                line.style.color = "#a78bfa";
+                section.appendChild(line);
+            });
+
+            container.appendChild(section);
+        });
+
+    } catch (error) {
+        document.getElementById("crimeTrends").textContent =
+            "Unable to load crime trends.";
+        console.error(error);
+    }
+}
+
+async function filterByDate() {
+    try {
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+        const container = document.getElementById("dateFilterResults");
+
+        if (!startDate || !endDate) {
+            container.textContent = "Please select both dates.";
+            return;
+        }
+
+        if (startDate > endDate) {
+            container.textContent = "Start date cannot be after end date.";
+            return;
+        }
+
+        const response = await fetch("/complaints");
+        const complaints = await response.json();
+
+        const filtered = complaints.filter(c =>
+            c.complaintDate &&
+            c.complaintDate >= startDate &&
+            c.complaintDate <= endDate
+        );
+
+        container.innerHTML = "";
+
+        const summary = document.createElement("p");
+        summary.textContent = filtered.length + " complaint(s) found.";
+        container.appendChild(summary);
+
+        filtered.forEach(c => {
+            const item = document.createElement("div");
+            item.style.padding = "12px";
+            item.style.marginTop = "10px";
+            item.style.background = "#293951";
+            item.style.borderRadius = "8px";
+
+            const details = document.createElement("p");
+            details.textContent =
+                c.crimeType + " | " + c.location + " | " +
+                c.complaintDate + " | " + c.description;
+
+            item.appendChild(details);
+            container.appendChild(item);
+        });
+
+    } catch (error) {
+        document.getElementById("dateFilterResults").textContent =
+            "Unable to filter complaints.";
+        console.error(error);
+    }
+}
+
+document.getElementById("complaintForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const complaint = {
+        crimeType: document.getElementById("crimeType").value,
+        location: document.getElementById("location").value,
+        description: document.getElementById("description").value,
+        complaintDate: document.getElementById("complaintDate").value
+    };
+
+    try {
+        const response = await fetch("/complaints", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(complaint)
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to submit complaint");
+        }
+
+        alert("Complaint registered successfully!");
+
+        document.getElementById("complaintForm").reset();
+loadDashboard();
+loadComplaints();
+loadRiskAnalysis();
+loadCrimeHeatmap();
+loadCrimeMap();
+loadCrimeTrends();
+loadCrimeDNA();
+loadMonthlyAnalysis();
+loadAIInsights();
+loadCrimeComparison();
+    } catch (error) {
+        alert("Unable to submit complaint. Please try again.");
+        console.error(error);
+    }
+
+});
+
+loadDashboard();
+loadComplaints();
+loadRiskAnalysis();
+loadCrimeHeatmap();
+loadCrimeMap();
+loadCrimeTrends();
+loadCrimeDNA();
+loadMonthlyAnalysis();
+loadAIInsights();
+loadCrimeComparison();
+</script>
+
+</body>
+</html>

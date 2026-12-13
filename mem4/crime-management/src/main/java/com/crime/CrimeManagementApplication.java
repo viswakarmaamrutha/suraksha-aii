@@ -1,4 +1,4 @@
-package com.crime.crime_management;
+package com.crime;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class CrimeManagementApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(CrimeManagementApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(CrimeManagementApplication.class, args);
+    }
 }
